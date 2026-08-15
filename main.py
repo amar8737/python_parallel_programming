@@ -1,5 +1,6 @@
 import time
-from threading import Thread
+
+from worker import SleepyWorker, SquaredSumWorker
 
 
 def calculate_sum_squares(n):
@@ -14,10 +15,9 @@ def main():
     start_time = time.time()
     threads = []
     for i in range(1, 6):
-        t = Thread(target=calculate_sum_squares, args=(i,))
+        t = SquaredSumWorker(n=i)
         threads.append(t)
         print(f"Calculating sum of squares for {i}...")
-        t.start()
 
     for t in threads:
         t.join()
@@ -27,9 +27,14 @@ def main():
 
     sleep_start_time = time.time()
 
+    sleepy_threads = []
+
     for i in range(1, 6):
-        print(f"Sleeping for {i} seconds...")
-        sleep_a_bit(i)
+        sleepy_worker = SleepyWorker(seconds=i)
+        sleepy_threads.append(sleepy_worker)
+
+    for t in sleepy_threads:
+        t.join()
 
     end_time = time.time()
 
